@@ -34,8 +34,27 @@ class CheckTest(unittest.TestCase):
         self.assert_problem("version differs")
 
     def test_an_unpinned_server(self) -> None:
-        self.edit("mcp.json", lambda d: d["mcpServers"]["spdx"]["args"].__setitem__(0, "data-director-mcp-spdx"))
-        self.assert_problem("must pin an exact version")
+        source = "git+https://github.com/data-director-agent/data-director"
+        for args in (
+            ["data-director-mcp-spdx", "stdio"],
+            ["--from", f"{source}@main#subdirectory=mcp-spdx", "data-director-mcp-spdx", "stdio"],
+        ):
+            with self.subTest(args=args):
+                self.edit("mcp.json", lambda d, args=args: d["mcpServers"]["spdx"].update(args=args))
+                self.assert_problem("spdx must pin an exact version or a full commit")
+
+    def test_a_published_server(self) -> None:
+        args = ["data-director-mcp-spdx@0.1.0a1", "stdio"]
+        self.edit("mcp.json", lambda d: d["mcpServers"]["spdx"].update(args=args))
+        self.assertNotIn("spdx", " ".join(check.check_servers(self.root)))
+
+    def test_servers_from_two_commits(self) -> None:
+        def change(data) -> None:
+            args = data["mcpServers"]["spdx"]["args"]
+            args[1] = args[1].replace(check.source_commit(args), "0" * 40)
+
+        self.edit("mcp.json", change)
+        self.assert_problem("must share one commit")
 
     def test_a_server_opencode_does_not_have(self) -> None:
         self.edit("opencode/opencode.json", lambda d: d["mcp"]["servers"].pop("spdx"))

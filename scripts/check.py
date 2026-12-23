@@ -21,7 +21,12 @@ SHARED = ("name", "version", "description", "author", "homepage", "repository", 
 # The fields the Agent Skills format defines. Others work in one harness only.
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-PINNED = re.compile(r"data-director-mcp-[a-z-]+@\d+\.\d+\.\d+((a|b|rc)\d+)?")
+PUBLISHED = re.compile(r"data-director-mcp-[a-z-]+@\d+\.\d+\.\d+((a|b|rc)\d+)?")
+# A server that is not on PyPI yet runs from the source at one commit. A branch or tag could move.
+SOURCE = re.compile(
+    r"git\+https://github\.com/data-director-agent/data-director@(?P<commit>[0-9a-f]{40})"
+    r"#subdirectory=(?P<member>mcp-[a-z-]+)"
+)
 LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)#]+)")
 
 
@@ -60,6 +65,14 @@ def check_manifests(root: Path) -> list[str]:
     return problems
 
 
+def source_commit(args: list[str]) -> str | None:
+    """The commit a server runs from, or None if its arguments do not pin one."""
+    if len(args) < 3 or args[0] != "--from":
+        return None
+    match = SOURCE.fullmatch(args[1])
+    return match["commit"] if match and args[2] == f"data-director-{match['member']}" else None
+
+
 def check_servers(root: Path) -> list[str]:
     problems = []
     mcp = read(root, "mcp.json")
@@ -68,10 +81,13 @@ def check_servers(root: Path) -> list[str]:
     for name, server in mcp["mcpServers"].items():
         if server.get("type") != "stdio" or server.get("command") != "uvx":
             problems.append(f"mcp.json: {name} must run over stdio with uvx")
-        if not PINNED.fullmatch(server["args"][0]):
-            problems.append(f"mcp.json: {name} must pin an exact version, not {server['args'][0]!r}")
+        if not PUBLISHED.fullmatch(server["args"][0]) and not source_commit(server["args"]):
+            problems.append(f"mcp.json: {name} must pin an exact version or a full commit")
         if server.get("env"):
             problems.append(f"mcp.json: {name} sets env, which everyone who installs this can read")
+    commits = {source_commit(s["args"]) for s in mcp["mcpServers"].values()} - {None}
+    if len(commits) > 1:
+        problems.append("mcp.json: servers run from source must share one commit")
     if read(root, "opencode/opencode.json") != opencode_config(mcp["mcpServers"]):
         problems.append("opencode/opencode.json is out of date: run python scripts/check.py --write")
     return problems

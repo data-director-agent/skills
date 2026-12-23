@@ -1,0 +1,36 @@
+name: Servers
+
+# Starts every server in mcp.json as a harness would. A change to a Skill cannot break one, so this
+# runs when the list of servers changes, and weekly, since a server's own dependencies can change
+# under a pinned version.
+on:
+  pull_request:
+    paths: &paths
+      - mcp.json
+      - scripts/smoke_*.py
+      - .github/workflows/servers.yml
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  servers:
+    name: Start each server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: python3 scripts/smoke_servers.py
