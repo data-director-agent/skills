@@ -18,14 +18,14 @@ concurrency:
 
 jobs:
   names:
-    uses: data-director-agent/.github/.github/workflows/check-names.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0 # main
+    uses: data-director-agent/.github/.github/workflows/check-names.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0
   signoff:
-    uses: data-director-agent/.github/.github/workflows/check-signoff.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0 # main
+    uses: data-director-agent/.github/.github/workflows/check-signoff.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0
   workflows:
-    uses: data-director-agent/.github/.github/workflows/check-workflows.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0 # main
+    uses: data-director-agent/.github/.github/workflows/check-workflows.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0
   dependencies:
-    uses: data-director-agent/.github/.github/workflows/check-dependencies.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0 # main
+    uses: data-director-agent/.github/.github/workflows/check-dependencies.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0
   documents:
-    uses: data-director-agent/.github/.github/workflows/check-documents.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0 # main
+    uses: data-director-agent/.github/.github/workflows/check-documents.yml@8fbf45d00b0bdd731f2d5186998299b823e7afa0
     with:
       citation: false # there is no citation file yet
