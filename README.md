@@ -33,8 +33,9 @@ Your agent sends a server only what it looks up. What the server answers goes to
 
 ## Installing it
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which downloads and runs the
-servers. The first start is slower while it does.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git. uv downloads and runs
+the servers, which takes about 100 MB. The first start is slower while it does. If a server times out,
+start your tool again.
 
 **Claude Code**
 
@@ -75,7 +76,9 @@ Skill, and [`mcp.json`](mcp.json) has each server's command.
 | OpenCode | 1.19.6 | Skill installed; all servers connected |
 | Antigravity | | Not tested; follows its documentation |
 
-These were installed from a local copy, with the servers built from their release branch. Nobody has yet
+These were installed from a local copy. Claude Code and OpenCode ran the servers from wheels of their
+release branch; CI starts
+every server as `mcp.json` has it. Nobody has yet
 tested the Skill's advice with a model.
 
 ## Optional servers
@@ -90,12 +93,16 @@ These are left out because they need something set up first. Add them to your ha
 ## Changing it
 
 - `mcp.json` is the one list of servers. After changing it, run `python scripts/check.py --write` to
-  update OpenCode's copy. Each server is pinned to an exact version.
+  update OpenCode's copy. Each server is pinned.
+- The servers are not on PyPI yet, so each runs from Data Director's source at one full commit. Once a
+  server is published, change its arguments to the exact version, such as
+  `["data-director-mcp-spdx@0.1.0a1", "stdio"]`.
 - Keep `version` the same in `plugin.json` and `.claude-plugin/plugin.json`, and raise it for each release.
 - A Skill holds `SKILL.md` and text files in `references/`, with no scripts, so that Data Director's
   agents can load the same Skill. Use only the front matter fields of the
   [Agent Skills](https://agentskills.io) format.
 - Check your work with `python scripts/check.py` and `python -m unittest discover -s scripts`.
+- `python scripts/smoke_servers.py` starts every server. CI runs it when `mcp.json` changes, and weekly.
 
 The manifests name version 1.0.0 of the Agent Plugins format, because Codex 0.180.0 refuses 1.1.0.
 

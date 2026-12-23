@@ -5,7 +5,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-spdx@0.1.0a1",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-spdx",
+        "data-director-mcp-spdx",
         "stdio"
       ]
     },
@@ -13,7 +15,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-subjects@0.1.0a1",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-subjects",
+        "data-director-mcp-subjects",
         "stdio"
       ]
     },
@@ -21,7 +25,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-doaj@0.1.0a1",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-doaj",
+        "data-director-mcp-doaj",
         "stdio"
       ]
     },
@@ -29,7 +35,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-fairsharing@0.1.0a1",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-fairsharing",
+        "data-director-mcp-fairsharing",
         "stdio"
       ]
     },
@@ -37,7 +45,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-pid@0.1.0a2",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-pid",
+        "data-director-mcp-pid",
         "stdio",
         "datacite"
       ]
@@ -46,7 +56,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-pid@0.1.0a2",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-pid",
+        "data-director-mcp-pid",
         "stdio",
         "orcid"
       ]
@@ -55,7 +67,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-pid@0.1.0a2",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-pid",
+        "data-director-mcp-pid",
         "stdio",
         "ror"
       ]
@@ -64,7 +78,9 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "data-director-mcp-artefact-checks@0.1.0a1",
+        "--from",
+        "git+https://github.com/data-director-agent/data-director@909b78b7810e1156c1ccc19043c28f9bea56f996#subdirectory=mcp-artefact-checks",
+        "data-director-mcp-artefact-checks",
         "stdio",
         "--local"
       ]
