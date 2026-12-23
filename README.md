@@ -10,10 +10,11 @@ policy and grounding checks that Data Director applies to its own agents' answer
 
 ## What is in it
 
-**Skill**
+**Skills**
 
 | Skill | What it helps with |
 |---|---|
+| [`deposit-check`](skills/deposit-check/SKILL.md) | Checking a folder of data before you deposit or share it: what to fix, what you need to decide and what was not checked |
 | [`licence-choice`](skills/licence-choice/SKILL.md) | Choosing a licence for a research dataset: what is required, who holds the rights, what reuse to allow |
 
 **MCP servers.** None needs an account or key to start.
@@ -59,13 +60,13 @@ agy plugin install https://github.com/data-director-agent/skills
 
 **OpenCode** has two steps, since it does not read this package format:
 
-1. Install the Skill: `npx skills add data-director-agent/skills -g -a opencode`
+1. Install the Skills: `npx skills add data-director-agent/skills -g -a opencode`
 2. Copy the servers you want from [`opencode/opencode.json`](opencode/opencode.json) into your own
    `opencode.json`.
 
 **Another harness.** One that reads [Agent Plugins](https://agent-plugins.org/specification) can
 install this repository as it is. Otherwise, `npx skills add data-director-agent/skills` installs the
-Skill, and [`mcp.json`](mcp.json) has each server's command.
+Skills, and [`mcp.json`](mcp.json) has each server's command.
 
 ### What has been tested
 
@@ -76,10 +77,13 @@ Skill, and [`mcp.json`](mcp.json) has each server's command.
 | OpenCode | 1.19.6 | Skill installed; all servers connected |
 | Antigravity | | Not tested; follows its documentation |
 
-These were installed from a local copy. Claude Code and OpenCode ran the servers from wheels of their
-release branch; CI starts
-every server as `mcp.json` has it. Nobody has yet
-tested the Skill's advice with a model.
+Version 0.1.0 was installed for these. CI starts every server as `mcp.json` has it, and installs the
+package in Claude Code and Codex.
+
+The Skills' advice has had little testing with a model. `licence-choice` asked suitable opening questions
+in Claude Code; what it advises after the answers has not been checked. `deposit-check` has not been run
+with a model. Its steps were compared with two of the synthetic datasets in
+[sample-data](https://github.com/data-director-agent/sample-data).
 
 ## Optional servers
 
