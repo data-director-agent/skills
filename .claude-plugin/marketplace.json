@@ -1,0 +1,15 @@
+{
+  "name": "data-director",
+  "description": "Agent Skills and MCP servers for research data stewardship",
+  "owner": {
+    "name": "Data Director",
+    "url": "https://github.com/data-director-agent"
+  },
+  "plugins": [
+    {
+      "name": "data-director",
+      "source": "./",
+      "description": "Research data stewardship: choose a data licence, look up identifiers, licences, journals and standards, and check a dataset before you deposit it."
+    }
+  ]
+}

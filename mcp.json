@@ -1,0 +1,73 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "spdx": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-spdx@0.1.0a1",
+        "stdio"
+      ]
+    },
+    "subjects": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-subjects@0.1.0a1",
+        "stdio"
+      ]
+    },
+    "doaj": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-doaj@0.1.0a1",
+        "stdio"
+      ]
+    },
+    "fairsharing": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-fairsharing@0.1.0a1",
+        "stdio"
+      ]
+    },
+    "datacite": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-pid@0.1.0a2",
+        "stdio",
+        "datacite"
+      ]
+    },
+    "orcid": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-pid@0.1.0a2",
+        "stdio",
+        "orcid"
+      ]
+    },
+    "ror": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-pid@0.1.0a2",
+        "stdio",
+        "ror"
+      ]
+    },
+    "artefact-checks": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "data-director-mcp-artefact-checks@0.1.0a1",
+        "stdio",
+        "--local"
+      ]
+    }
+  }
+}

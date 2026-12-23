@@ -1,0 +1,19 @@
+{
+  "name": "data-director",
+  "version": "0.1.0",
+  "description": "Research data stewardship: choose a data licence, look up identifiers, licences, journals and standards, and check a dataset before you deposit it.",
+  "author": {
+    "name": "Data Director",
+    "url": "https://github.com/data-director-agent"
+  },
+  "homepage": "https://github.com/data-director-agent/skills",
+  "repository": "https://github.com/data-director-agent/skills",
+  "license": "MIT",
+  "keywords": [
+    "research-data",
+    "fair",
+    "licensing",
+    "metadata"
+  ],
+  "mcpServers": "./mcp.json"
+}

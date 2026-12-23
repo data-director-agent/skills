@@ -1,0 +1,75 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "spdx": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-spdx@0.1.0a1",
+          "stdio"
+        ]
+      },
+      "subjects": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-subjects@0.1.0a1",
+          "stdio"
+        ]
+      },
+      "doaj": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-doaj@0.1.0a1",
+          "stdio"
+        ]
+      },
+      "fairsharing": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-fairsharing@0.1.0a1",
+          "stdio"
+        ]
+      },
+      "datacite": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-pid@0.1.0a2",
+          "stdio",
+          "datacite"
+        ]
+      },
+      "orcid": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-pid@0.1.0a2",
+          "stdio",
+          "orcid"
+        ]
+      },
+      "ror": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-pid@0.1.0a2",
+          "stdio",
+          "ror"
+        ]
+      },
+      "artefact-checks": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "data-director-mcp-artefact-checks@0.1.0a1",
+          "stdio",
+          "--local"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: python3 scripts/check.py
+      - run: python3 -m unittest discover -s scripts
+      - name: Validate against the Agent Plugins schemas
+        run: |
+          for name in plugin mcp; do
+            uvx check-jsonschema --schemafile \
+              "https://agent-plugins.org/schemas/1.0.0/$name.schema.json" "$name.json"
+          done
+
+  install:
+    name: Install in Claude Code and Codex
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@2.1.357 @openai/codex@0.180.0
+      - name: Claude Code
+        run: |
+          claude plugin validate .
+          claude plugin marketplace add "$PWD"
+          claude plugin install data-director@data-director
+          claude plugin details data-director | tee /dev/stderr | grep -q licence-choice
+      - name: Codex
+        run: |
+          codex plugin marketplace add "$PWD"
+          codex plugin add data-director@data-director
+          codex mcp list | tee /dev/stderr | grep -q artefact-checks
+
+  servers:
+    name: Start each server from PyPI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: python3 scripts/smoke_servers.py
