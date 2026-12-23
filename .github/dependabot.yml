@@ -1,0 +1,16 @@
+# Weekly updates to the actions the workflows pin, in one pull request, and only to releases at
+# least a week old, so a compromised release has time to be noticed and withdrawn. Security updates
+# are separate and immediate (repository settings).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
